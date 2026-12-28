@@ -22,7 +22,7 @@ Generate IAM access keys for AWS CLI access, configure them securely on a local 
 
 ## Key Takeaways
 - Never expose or store plain-text access keys in documentation or shared repositories.  
-- Use the `aws configure` command to securely store credentials in the AWS CLI profile.  
+- `aws configure` saves keys in plain text in `~/.aws/credentials`, so protect that file. Temporary credentials from IAM Identity Center or a role are safer.  
 - Always verify setup with safe read-only commands like `aws iam list-users`.  
 - Rotate or delete unused access keys periodically for better security hygiene.
 
@@ -30,3 +30,18 @@ Generate IAM access keys for AWS CLI access, configure them securely on a local 
 
 ## Screenshots
 
+![Access key use case](images/access-key-use-case.png)  
+*Choosing the CLI use case. AWS suggests CloudShell or IAM Identity Center as safer options.*
+
+![Access key created](images/access-key-created.png)  
+*The new access key, with the key ID hidden.*
+
+![aws configure](images/aws-configure.png)  
+*Configuring the CLI, with both keys hidden.*
+
+![List users](images/list-users.png)  
+*Verifying access with `aws iam list-users`.*
+
+---
+
+[Previous: Lab 2](../lab02-password-policy/README.md) | [All labs](../README.md) | [Next: Lab 4](../lab04-cloudshell/README.md)
